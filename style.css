@@ -1,0 +1,40 @@
+body { margin:0; padding:0; background: #87CEEB; font-family:sans-serif; }
+#game { position: relative; width: 800px; height: 600px; margin:auto; overflow:hidden; border:2px solid #333; background: linear-gradient(#87CEEB 0%, #C1F0F6 100%); }
+#balcony { position:absolute; bottom:0; left:0; width:100%; height:100px; background:#A0522D; }
+
+/* Flower */
+#flower { position:absolute; bottom:120px; left:380px; width:40px; height:60px; transform-origin:bottom center; transition: all 0.5s ease; }
+.stem { width:5px; height:40px; background:green; margin:0 auto; }
+.petal { width:20px; height:20px; background:orange; border-radius:50%; margin:-10px auto 0; transition: all 0.5s ease; }
+
+/* Flower sway (wind) */
+@keyframes sway {
+  0% { transform: rotate(0deg); }
+  50% { transform: rotate(5deg); }
+  100% { transform: rotate(-5deg); }
+}
+#flower.sway { animation: sway 2s infinite ease-in-out; }
+
+/* Character */
+#character { position:absolute; bottom:100px; left:100px; width:40px; height:80px; }
+.head { width:30px; height:30px; background:#FFC0CB; border-radius:50%; margin:0 auto; position:relative; }
+.eye { width:5px; height:5px; background:black; border-radius:50%; position:absolute; top:10px; }
+.eye.left { left:7px; animation: blink 5s infinite; }
+.eye.right { right:7px; animation: blink 5s infinite; }
+@keyframes blink { 0%, 90%, 100% { height:5px; } 95% { height:1px; } }
+
+.body { width:10px; height:40px; background:#FFDAB9; margin:0 auto; position:relative; top:0; }
+.hand { width:5px; height:25px; background:#FFDAB9; position:absolute; top:10px; transform-origin:top; transition: all 0.3s ease; }
+.hand.left { left:-5px; }
+.hand.right { right:-5px; }
+.leg { width:5px; height:30px; background:#FFDAB9; position:absolute; bottom:0; }
+.leg.left { left:5px; }
+.leg.right { right:5px; }
+
+/* Story Box */
+#storyBox { position:absolute; bottom:0; width:100%; background:rgba(0,0,0,0.5); color:white; padding:10px; text-align:center; cursor:pointer; }
+
+/* Water button */
+#waterBtn { position:absolute; top:10px; right:10px; z-index:10; padding:5px 10px; }
+/* Water drop */
+.waterDrop { position:absolute; width:10px; height:20px; background: rgba(0,162,232,0.7); border-radius:50%; z-index:5; }
